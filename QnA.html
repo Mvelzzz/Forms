@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir QnA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            transition: box-shadow 0.3s ease;
+        }
+        .form-container:hover {
+            box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+        }
+        .header p {
+            font-size: 1rem;
+            color: #666;
+            margin: 5px 0 0 0;
+        }
+        .question {
+            margin-bottom: 24px;
+        }
+        .question label {
+            display: block;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4285f4;
+            box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+        }
+        .radio-group {
+            margin-top: 8px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        .radio-option label {
+            font-weight: 400;
+            color: #555;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .submit-btn {
+            width: 100%;
+            background-color: #4285f4;
+            color: white;
+            padding: 14px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background-color: #3367d6;
+        }
+        .error {
+            color: #ea4335;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .illustration {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .illustration img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+        .illustration img[onerror] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="header">
+            <h1>Formulir QnA</h1>
+            <p>Silakan isi semua pertanyaan di bawah ini</p>
+        </div>
+
+        <form id="qnaForm">
+            <div class="question">
+                <label for="siapa">1. Siapa</label>
+                <input type="text" id="siapa" name="siapa" placeholder="Nama lengkap Anda" required autocomplete="off">
+            </div>
+
+            <div class="question">
+                <label for="asal-sekolah">2. Asal sekolah</label>
+                <input type="text" id="asal-sekolah" name="asal-sekolah" placeholder="Nama sekolah Anda" required autocomplete="off">
+            </div>
+
+            <div class="question">
+                <label for="kelas">3. Kelas</label>
+                <select id="kelas" name="kelas" required>
+                    <option value="">Pilih kelas Anda</option>
+                    <option value="1">Kelas 1</option>
+                    <option value="2">Kelas 2</option>
+                    <option value="3">Kelas 3</option>
+                    <option value="4">Kelas 4</option>
+                    <option value="5">Kelas 5</option>
+                    <option value="6">Kelas 6</option>
+                    <option value="7">Kelas 7</option>
+                    <option value="8">Kelas 8</option>
+                    <option value="9">Kelas 9</option>
+                    <option value="10">Kelas 10</option>
+                    <option value="11">Kelas 11</option>
+                    <option value="12">Kelas 12</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>4. Kenapa</label>
+                <div class="radio-group" id="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="mabar" name="kenapa" value="Mabar" required>
+                        <label for="mabar">Mabar</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="curhat" name="kenapa" value="Curhat" required>
+                        <label for="curhat">Curhat</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="cerita" name="kenapa" value="Cerita" required>
+                        <label for="cerita">Cerita</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="nanya" name="kenapa" value="Nanya" required>
+                        <label for="nanya">Nanya</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label for="komentar">5. Berikan kolom komentar</label>
+                <textarea id="komentar" name="komentar" placeholder="Tulis komentar atau pesan Anda di sini..." required autocomplete="off"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Kirim Formulir</button>
+        </form>
+
+        <div class="illustration">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/15924cff-288e-4a93-b460-98b606db1858.png" alt="Minimalist illustration" onerror="this.style.display='none';">
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('qnaForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const siapa = document.getElementById('siapa').value.trim();
+            const asalSekolah = document.getElementById('asal-sekolah').value.trim();
+            const kelas = document.getElementById('kelas').value;
+            const kenapa = document.querySelector('input[name="kenapa"]:checked');
+            const komentar = document.getElementById('komentar').value.trim();
+
+            document.querySelectorAll('.error').forEach(el => el.remove());
+
+            let valid = true;
+
+            if (!siapa) {
+                showError('siapa', 'Harap isi nama Anda.');
+                valid = false;
+            }
+            if (!asalSekolah) {
+                showError('asal-sekolah', 'Harap isi asal sekolah Anda.');
+                valid = false;
+            }
+            if (!kelas) {
+                showError('kelas', 'Harap pilih kelas Anda.');
+                valid = false;
+            }
+            if (!kenapa) {
+                showError('radio-group', 'Harap pilih salah satu opsi untuk Kenapa.');
+                valid = false;
+            }
+            if (!komentar) {
+                showError('komentar', 'Harap isi kolom komentar.');
+                valid = false;
+            }
+
+            if (valid) {
+                const data = {
+                    content: `📋 **Formulir QnA Baru!**\n
+**1. Siapa:** ${siapa}\n
+**2. Asal Sekolah:** ${asalSekolah}\n
+**3. Kelas:** Kelas ${kelas}\n
+**4. Kenapa:** ${kenapa ? kenapa.value : ''}\n
+**5. Komentar:** ${komentar}`
+                };
+
+                fetch("https://discord.com/api/webhooks/1414441257995997195/Z2wAcGmKrkpL5gfFH-EYMxMBSL5bA4rEj5i0iJLRNmvDmM3xZ1qeSIbKbfBhtto9bGHo", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                }).then(response => {
+                    if (response.ok) {
+                        alert("✅ Formulir berhasil dikirim ke Discord!");
+                        document.getElementById('qnaForm').reset();
+                    } else {
+                        alert("⚠️ Gagal mengirim ke Discord.");
+                    }
+                }).catch(error => {
+                    console.error("Error:", error);
+                    alert("❌ Terjadi kesalahan.");
+                });
+            }
+        });
+
+        function showError(id, message) {
+            const el = document.getElementById(id);
+            const errorEl = document.createElement('div');
+            errorEl.textContent = message;
+            errorEl.className = 'error';
+            el.parentNode.insertBefore(errorEl, el.nextSibling);
+        }
+    </script>
+</body>
+</html>
